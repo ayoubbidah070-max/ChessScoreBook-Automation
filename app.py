@@ -103,7 +103,7 @@ def add_hook(image: Image.Image, hook: str) -> Image.Image:
     font_path = next((p for p in font_paths if os.path.exists(p)), None)
     font = ImageFont.truetype(font_path, 76) if font_path else ImageFont.load_default()
 
-    lines = hook.split("\\n")
+    lines = hook.split("\n")
     y = 115 if len(lines) == 1 else 92
     for line in lines:
         bbox = draw.textbbox((0, 0), line, font=font)
